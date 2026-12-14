@@ -124,6 +124,11 @@ tmpfs           /tmp    tmpfs   defaults,noatime,nosuid,size=100M    0 0
 tmpfs           /var/tmp tmpfs  defaults,noatime,nosuid,size=50M     0 0
 FSTAB
 
+# ── Persistent journal: survive hangs/power cuts so the previous boot can
+# be inspected on the next boot (journalctl -b -1).
+mkdir -p /var/log/journal /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=persistent\n' > /etc/systemd/journald.conf.d/10-persistent.conf
+
 # ── Network: systemd-networkd + per-board MAC ───────────────────────────────
 mkdir -p /etc/systemd/network
 cat > /etc/systemd/network/10-lo.network << 'NET'
